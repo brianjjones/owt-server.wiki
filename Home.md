@@ -23,3 +23,10 @@ RUN npm install
   "main": "your_main.js"
 }
 ```
+
+* **docker-compose.yml**: Needs to contain commands to start owt-server and the services it needs to run. An example would be:
+```
+    command: sh -c "service mongodb start
+                    && service rabbitmq-server start
+                    && cd /owt-server/dist/bin && ./init-all.sh && ./start-all.sh && sleep infinity"
+```
