@@ -30,3 +30,14 @@ RUN npm install
                     && service rabbitmq-server start
                     && cd /owt-server/dist/bin && ./init-all.sh && ./start-all.sh && sleep infinity"
 ```
+
+## How to build the Docker image
+Run the script build_server.sh and pass your application's file path using -p. You can chose your Docker image name by using -i, otherwise it will be called owt-server-conference. You can also make the build run with --no-cache by using the -n flag.
+```
+./owt-server/docker/conference/build_server.sh -p ~/your_app_dir/ -i your_image_name
+```
+
+Now you should be able to start your Docker image using docker-compose up.
+
+## Possible Issues
+In order for mongodb and rabbitmq-server to work inside Docker, they can't be running on your host machine. Make sure and kill them first before running your image, otherwise it will fail.
