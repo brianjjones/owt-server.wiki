@@ -28,7 +28,8 @@ RUN npm install
 ```
     command: sh -c "service mongodb start
                     && service rabbitmq-server start
-                    && cd /owt-server/dist/bin && ./init-all.sh && ./start-all.sh && sleep infinity"
+                    && cd /owt-server/dist/bin && ./init-all.sh
+                    && ./start-all.sh && sleep infinity"
 ```
 
 ## How to build the Docker image
